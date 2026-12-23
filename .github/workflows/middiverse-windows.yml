@@ -68,7 +68,8 @@ jobs:
           cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release `
             -DCMAKE_C_COMPILER=cl.exe -DCMAKE_CXX_COMPILER=cl.exe `
             -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCMAKE_CUDA_COMPILER_LAUNCHER=ccache `
-            -DGGML_CUDA=ON -DGGML_NATIVE=OFF -DGGML_BACKEND_DL=ON -DGGML_CPU_ALL_VARIANTS=ON
+            -DGGML_CUDA=ON -DGGML_NATIVE=OFF -DGGML_BACKEND_DL=ON -DGGML_CPU_ALL_VARIANTS=ON `
+            -DCMAKE_CUDA_ARCHITECTURES='75-virtual;80-virtual;86-real;89-real;120a-real'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cmake --build build --target ace-server ace-lm ace-synth
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
